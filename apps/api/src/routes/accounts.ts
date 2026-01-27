@@ -4,8 +4,9 @@
  */
 
 import { Hono } from 'hono'
+import type { HonoOpenApiResponseObject } from 'hono-zod-openapi'
 import { z } from 'zod'
-import { status } from '../errors/index.js'
+import { openApi } from '../middleware/openapi.js'
 import * as metaapi from '../services/metaapi.js'
 import type { AppEnv } from '../types/env.js'
 
@@ -27,94 +28,159 @@ const queryRefresh = z.object({
 		.transform((v) => v === 'true' || v === '1'),
 })
 
+/** MetaAPI responses are dynamic; document as generic JSON with explicit mediaType for OpenAPI. */
+const metaApiResponse: HonoOpenApiResponseObject = {
+	mediaType: 'application/json' as const,
+	schema: z.record(z.string(), z.unknown()).describe('MetaAPI response body'),
+}
+const metaApiListResponse = (description: string): HonoOpenApiResponseObject => ({
+	mediaType: 'application/json' as const,
+	schema: z.array(z.record(z.string(), z.unknown())).describe(description),
+})
+
 // Terminal state
-accounts.get('/:accountId/information', async (c) => {
-	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
-	const queryResult = queryRefresh.safeParse(c.req.query())
-	const { accountId } = paramResult.data
-	const refresh = queryResult.success ? queryResult.data.refreshTerminalState : undefined
-	const data = await metaapi.getAccountInformation(accountId, {
-		refreshTerminalState: refresh,
-	})
-	c.get('logger').assign({
-		metaapi: { accountId, resource: 'account-information' },
-	})
-	return c.json(data)
-})
+accounts.get(
+	'/:accountId/information',
+	openApi({
+		request: { param: accountIdParam, query: queryRefresh },
+		responses: { 200: metaApiResponse },
+		summary: 'Get account information',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId } = c.req.valid('param')
+		const { refreshTerminalState } = c.req.valid('query')
+		const data = await metaapi.getAccountInformation(accountId, {
+			refreshTerminalState,
+		})
+		c.get('logger').assign({
+			metaapi: { accountId, resource: 'account-information' },
+		})
+		return c.json(data)
+	}
+)
 
-accounts.get('/:accountId/server-time', async (c) => {
-	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
-	const { accountId } = paramResult.data
-	const data = await metaapi.getServerTime(accountId)
-	c.get('logger').assign({ metaapi: { accountId, resource: 'server-time' } })
-	return c.json(data)
-})
+accounts.get(
+	'/:accountId/server-time',
+	openApi({
+		request: { param: accountIdParam },
+		responses: { 200: metaApiResponse },
+		summary: 'Get server time',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId } = c.req.valid('param')
+		const data = await metaapi.getServerTime(accountId)
+		c.get('logger').assign({ metaapi: { accountId, resource: 'server-time' } })
+		return c.json(data)
+	}
+)
 
-accounts.get('/:accountId/positions', async (c) => {
-	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
-	const { accountId } = paramResult.data
-	const data = await metaapi.getPositions(accountId)
-	c.get('logger').assign({
-		metaapi: { accountId, count: data.length, resource: 'positions' },
-	})
-	return c.json(data)
-})
+accounts.get(
+	'/:accountId/positions',
+	openApi({
+		request: { param: accountIdParam },
+		responses: { 200: metaApiListResponse('List of positions') },
+		summary: 'List positions',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId } = c.req.valid('param')
+		const data = await metaapi.getPositions(accountId)
+		c.get('logger').assign({
+			metaapi: { accountId, count: data.length, resource: 'positions' },
+		})
+		return c.json(data)
+	}
+)
 
-accounts.get('/:accountId/positions/:positionId', async (c) => {
-	const paramResult = accountAndPositionParams.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId or positionId', 'INVALID_PARAMS')
-	const { accountId, positionId } = paramResult.data
-	const data = await metaapi.getPosition(accountId, positionId)
-	c.get('logger').assign({
-		metaapi: { accountId, positionId, resource: 'position' },
-	})
-	return c.json(data)
-})
+accounts.get(
+	'/:accountId/positions/:positionId',
+	openApi({
+		request: { param: accountAndPositionParams },
+		responses: { 200: metaApiResponse },
+		summary: 'Get position by ID',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId, positionId } = c.req.valid('param')
+		const data = await metaapi.getPosition(accountId, positionId)
+		c.get('logger').assign({
+			metaapi: { accountId, positionId, resource: 'position' },
+		})
+		return c.json(data)
+	}
+)
 
-accounts.get('/:accountId/orders', async (c) => {
-	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
-	const { accountId } = paramResult.data
-	const data = await metaapi.getOrders(accountId)
-	c.get('logger').assign({
-		metaapi: { accountId, count: data.length, resource: 'orders' },
-	})
-	return c.json(data)
-})
+accounts.get(
+	'/:accountId/orders',
+	openApi({
+		request: { param: accountIdParam },
+		responses: { 200: metaApiListResponse('List of orders') },
+		summary: 'List orders',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId } = c.req.valid('param')
+		const data = await metaapi.getOrders(accountId)
+		c.get('logger').assign({
+			metaapi: { accountId, count: data.length, resource: 'orders' },
+		})
+		return c.json(data)
+	}
+)
 
-accounts.get('/:accountId/orders/:orderId', async (c) => {
-	const paramResult = accountAndOrderParams.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId or orderId', 'INVALID_PARAMS')
-	const { accountId, orderId } = paramResult.data
-	const data = await metaapi.getOrder(accountId, orderId)
-	c.get('logger').assign({ metaapi: { accountId, orderId, resource: 'order' } })
-	return c.json(data)
-})
+accounts.get(
+	'/:accountId/orders/:orderId',
+	openApi({
+		request: { param: accountAndOrderParams },
+		responses: { 200: metaApiResponse },
+		summary: 'Get order by ID',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId, orderId } = c.req.valid('param')
+		const data = await metaapi.getOrder(accountId, orderId)
+		c.get('logger').assign({ metaapi: { accountId, orderId, resource: 'order' } })
+		return c.json(data)
+	}
+)
 
 // Trading
-accounts.post('/:accountId/calculate-margin', async (c) => {
-	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
-	const { accountId } = paramResult.data
-	const body = await c.req.json().catch(() => ({}))
-	const data = await metaapi.calculateMargin(accountId, body)
-	c.get('logger').assign({
-		metaapi: { accountId, resource: 'calculate-margin' },
-	})
-	return c.json(data)
-})
+accounts.post(
+	'/:accountId/calculate-margin',
+	openApi({
+		request: { param: accountIdParam },
+		responses: { 200: metaApiResponse },
+		summary: 'Calculate margin',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId } = c.req.valid('param')
+		const body = await c.req.json().catch(() => ({}))
+		const data = await metaapi.calculateMargin(accountId, body)
+		c.get('logger').assign({
+			metaapi: { accountId, resource: 'calculate-margin' },
+		})
+		return c.json(data)
+	}
+)
 
-accounts.post('/:accountId/trade', async (c) => {
-	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
-	const { accountId } = paramResult.data
-	const body = await c.req.json().catch(() => ({}))
-	const data = await metaapi.trade(accountId, body)
-	c.get('logger').assign({ metaapi: { accountId, resource: 'trade' } })
-	return c.json(data)
-})
+accounts.post(
+	'/:accountId/trade',
+	openApi({
+		request: { param: accountIdParam },
+		responses: { 200: metaApiResponse },
+		summary: 'Execute trade',
+		tags: ['Accounts'],
+	}),
+	async (c) => {
+		const { accountId } = c.req.valid('param')
+		const body = await c.req.json().catch(() => ({}))
+		const data = await metaapi.trade(accountId, body)
+		c.get('logger').assign({ metaapi: { accountId, resource: 'trade' } })
+		return c.json(data)
+	}
+)
 
 export { accounts }
