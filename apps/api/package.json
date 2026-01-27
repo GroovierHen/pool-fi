@@ -9,6 +9,7 @@
   "dependencies": {
     "@hono/node-server": "^1.19.9",
     "@t3-oss/env-core": "^0.13.10",
+    "dotenv": "^16.0.3",
     "hono": "^4.11.7",
     "zod": "^3.25.76"
   },
