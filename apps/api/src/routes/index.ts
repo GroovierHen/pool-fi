@@ -1,10 +1,12 @@
-import { Hono } from 'hono'
-import { health } from './health.js'
-import { example } from './example.js'
+import { Hono } from "hono";
+import { accounts } from "./accounts.js";
+import { example } from "./example.js";
+import { health } from "./health.js";
 
-const routes = new Hono()
+const routes = new Hono();
 
-routes.route('/health', health)
-routes.route('/example', example)
+routes.route("/accounts", accounts);
+routes.route("/example", example);
+routes.route("/health", health);
 
-export { routes }
+export { routes };
