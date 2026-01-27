@@ -1,15 +1,14 @@
-import { createEnv } from '@t3-oss/env-core'
-import { z } from 'zod'
+import { createEnv } from "@t3-oss/env-core";
+import { z } from "zod";
 
 export const config = createEnv({
+	emptyStringAsUndefined: true,
+	runtimeEnv: process.env,
 	server: {
-		NODE_ENV: z
-			.enum(['development', 'production', 'test'])
-			.default('development'),
+		LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).default("info"),
+		NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 		PORT: z.coerce.number().min(1).max(65535).default(3000),
 	},
-	runtimeEnv: process.env,
-	emptyStringAsUndefined: true,
-})
+});
 
-export type Config = typeof config
+export type Config = typeof config;

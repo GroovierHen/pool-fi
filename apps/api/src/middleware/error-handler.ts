@@ -1,33 +1,50 @@
-import type { Context, Next } from 'hono'
-import { HttpError } from '../errors/index.js'
-import { config } from '../config/index.js'
+import type { Context, Next } from "hono";
+import { config } from "../config/index.js";
+import { HttpError } from "../errors/index.js";
+import type { AppEnv } from "../types/env.js";
 
-export async function errorHandler(c: Context, next: Next) {
+export async function errorHandler(c: Context<AppEnv>, next: Next) {
 	try {
-		await next()
+		await next();
 	} catch (err) {
+		const log = c.get("logger");
+
 		if (err instanceof HttpError) {
+			log.assign({
+				error: {
+					code: err.code ?? "ERROR",
+					message: err.message,
+					type: err.name,
+				},
+				status_code: err.statusCode,
+			});
+			const level = err.statusCode >= 500 ? "error" : "info";
+			log.setResLevel(level);
 			const body = {
+				code: err.code ?? "ERROR",
 				error: err.message,
-				code: err.code ?? 'ERROR',
-			}
-			return c.json(body, err.status)
+			};
+			return c.json(body, err.statusCode as 400 | 401 | 403 | 404 | 409 | 422 | 500);
 		}
 
-		// Log full details; never expose internals to client
-		console.error('Unhandled error:', err)
+		// Unhandled: log structured error; never expose internals to client
+		log.assign({
+			error: {
+				message: err instanceof Error ? err.message : String(err),
+				type: err instanceof Error ? err.name : "UnknownError",
+			},
+			status_code: 500,
+		});
+		log.setResLevel("error");
+
 		const message =
-			config.NODE_ENV === 'production'
-				? 'Internal server error'
-				: err instanceof Error
-					? err.message
-					: 'Unknown error'
+			config.NODE_ENV === "production" ? "Internal server error" : err instanceof Error ? err.message : "Unknown error";
 		return c.json(
 			{
+				code: "INTERNAL_ERROR",
 				error: message,
-				code: 'INTERNAL_ERROR',
 			},
-			500
-		)
+			500,
+		);
 	}
 }

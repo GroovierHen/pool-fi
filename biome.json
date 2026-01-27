@@ -1,9 +1,21 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
-	"vcs": {
+	"$schema": "https://biomejs.dev/schemas/2.3.13/schema.json",
+	"assist": {
+		"actions": {
+			"recommended": true,
+			"source": {
+				"useSortedAttributes": "on",
+				"useSortedKeys": "on"
+			}
+		},
+		"enabled": true
+	},
+	"formatter": {
 		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineEnding": "lf",
+		"lineWidth": 120
 	},
 	"linter": {
 		"enabled": true,
@@ -11,10 +23,9 @@
 			"recommended": true
 		}
 	},
-	"formatter": {
+	"vcs": {
+		"clientKind": "git",
 		"enabled": true,
-		"lineWidth": 120,
-		"indentStyle": "tab",
-		"indentWidth": 6
+		"useIgnoreFile": true
 	}
 }
