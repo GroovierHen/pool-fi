@@ -1,0 +1,29 @@
+---
+description: MetaAPI (AgiliumTrade MetaTrader REST API) contract and usage
+globs: **/*.ts
+alwaysApply: false
+---
+
+# MetaAPI
+
+**Source of truth:** `docs/metaapi.json` (Swagger 2.0). When integrating with or referencing the MetaTrader REST API, use that spec for paths, request/response schemas, and error shapes.
+
+## Auth
+
+- Send the API token in the **header**: `auth-token`. Most endpoints require it; `/health` and some UAT/admin endpoints may not.
+
+## Base and paths
+
+- **Base path:** `/`
+- **Account-scoped:** All main APIs are under `/users/current/accounts/{accountId}/`:
+  - **Terminal state:** `account-information`, `server-time`, `positions`, `orders`, `symbols`, `symbols/{symbol}/specification`, `symbols/{symbol}/current-price`, `current-candles/{timeframe}`, `current-tick`, `current-book`, `symbols/{symbol}/unsubscribe`
+  - **History:** `history-orders/...` (by ticket, positionId, or time range), `history-deals/...` (same)
+  - **Trading:** `trade` (POST), `calculate-margin` (POST)
+  - **Sync / utility:** `wait-synchronized`, `credits`
+- **Other:** `/hashing-ignored-field-lists`, `/health` (no auth), `/adm/tasks`, `/uat/data-sets` and `/uat/data-sets/{id}/apply`
+
+## Conventions
+
+- Requests/responses use **application/json**.
+- Standard error schema: `#/definitions/Error`; typical statuses 401, 403, 404, 500.
+- Path parameters: `accountId`, `positionId`, `orderId`, `symbol`, `timeframe`, `ticket`, `startTime`, `endTime` as in the spec. For bodies (e.g. margin calculation, trade), use the refs in `docs/metaapi.json` (e.g. `MarginOrder`, `Trade`).
