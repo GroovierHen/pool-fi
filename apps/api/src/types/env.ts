@@ -1,3 +1,4 @@
+import type { RequestIdVariables } from 'hono/request-id'
 import type { Env as HonoPinoEnv } from 'hono-pino'
 
 /**
@@ -6,9 +7,7 @@ import type { Env as HonoPinoEnv } from 'hono-pino'
  */
 export type Env = Record<string, unknown>
 
-export type Variables = {
-	/** Set by request-id middleware; propagated for correlation. */
-	requestId?: string
+export type Variables = RequestIdVariables & {
 	// e.g. user: User after auth middleware
 }
 

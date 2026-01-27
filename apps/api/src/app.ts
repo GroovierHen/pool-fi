@@ -1,15 +1,15 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
+import { requestId } from 'hono/request-id'
 import { pinoLogger } from 'hono-pino'
-import { logger } from './logger.js'
+import { logger } from './config/logger.js'
 import { errorHandler } from './middleware/error-handler.js'
-import { requestId } from './middleware/request-id.js'
 import { routes } from './routes/index.js'
 import type { AppEnv } from './types/env.js'
 
 const app = new Hono<AppEnv>()
 
-app.use('*', requestId)
+app.use('*', requestId())
 app.use(
 	'*',
 	pinoLogger({

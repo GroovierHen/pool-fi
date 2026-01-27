@@ -1,14 +1,13 @@
 {
+	"editor.codeActionsOnSave": {
+		"source.fixAll.": "always",
+		"source.organizeImports.biome": "always"
+	},
+	"editor.defaultFormatter": "biomejs.biome",
+	"editor.formatOnSave": true,
 	"eslint.workingDirectories": [
 		{
 			"mode": "auto"
 		}
-	],
-	"editor.formatOnSave": true,
-	"editor.defaultFormatter": "biomejs.biome",
-	"editor.codeActionsOnSave": {
-		"source.fixAll.": "always",
-		"source.organizeImports.biome": "always",
-		"source.action.useSortedAttributes.biome": "explicit"
-	}
+	]
 }

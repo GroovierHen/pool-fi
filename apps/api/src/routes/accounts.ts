@@ -30,13 +30,10 @@ const queryRefresh = z.object({
 // Terminal state
 accounts.get('/:accountId/information', async (c) => {
 	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
 	const queryResult = queryRefresh.safeParse(c.req.query())
 	const { accountId } = paramResult.data
-	const refresh = queryResult.success
-		? queryResult.data.refreshTerminalState
-		: undefined
+	const refresh = queryResult.success ? queryResult.data.refreshTerminalState : undefined
 	const data = await metaapi.getAccountInformation(accountId, {
 		refreshTerminalState: refresh,
 	})
@@ -48,8 +45,7 @@ accounts.get('/:accountId/information', async (c) => {
 
 accounts.get('/:accountId/server-time', async (c) => {
 	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
 	const { accountId } = paramResult.data
 	const data = await metaapi.getServerTime(accountId)
 	c.get('logger').assign({ metaapi: { accountId, resource: 'server-time' } })
@@ -58,8 +54,7 @@ accounts.get('/:accountId/server-time', async (c) => {
 
 accounts.get('/:accountId/positions', async (c) => {
 	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
 	const { accountId } = paramResult.data
 	const data = await metaapi.getPositions(accountId)
 	c.get('logger').assign({
@@ -70,8 +65,7 @@ accounts.get('/:accountId/positions', async (c) => {
 
 accounts.get('/:accountId/positions/:positionId', async (c) => {
 	const paramResult = accountAndPositionParams.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId or positionId', 'INVALID_PARAMS')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId or positionId', 'INVALID_PARAMS')
 	const { accountId, positionId } = paramResult.data
 	const data = await metaapi.getPosition(accountId, positionId)
 	c.get('logger').assign({
@@ -82,8 +76,7 @@ accounts.get('/:accountId/positions/:positionId', async (c) => {
 
 accounts.get('/:accountId/orders', async (c) => {
 	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
 	const { accountId } = paramResult.data
 	const data = await metaapi.getOrders(accountId)
 	c.get('logger').assign({
@@ -94,8 +87,7 @@ accounts.get('/:accountId/orders', async (c) => {
 
 accounts.get('/:accountId/orders/:orderId', async (c) => {
 	const paramResult = accountAndOrderParams.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId or orderId', 'INVALID_PARAMS')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId or orderId', 'INVALID_PARAMS')
 	const { accountId, orderId } = paramResult.data
 	const data = await metaapi.getOrder(accountId, orderId)
 	c.get('logger').assign({ metaapi: { accountId, orderId, resource: 'order' } })
@@ -105,8 +97,7 @@ accounts.get('/:accountId/orders/:orderId', async (c) => {
 // Trading
 accounts.post('/:accountId/calculate-margin', async (c) => {
 	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
 	const { accountId } = paramResult.data
 	const body = await c.req.json().catch(() => ({}))
 	const data = await metaapi.calculateMargin(accountId, body)
@@ -118,8 +109,7 @@ accounts.post('/:accountId/calculate-margin', async (c) => {
 
 accounts.post('/:accountId/trade', async (c) => {
 	const paramResult = accountIdParam.safeParse(c.req.param())
-	if (!paramResult.success)
-		throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
+	if (!paramResult.success) throw status.badRequest('Invalid accountId', 'INVALID_ACCOUNT_ID')
 	const { accountId } = paramResult.data
 	const body = await c.req.json().catch(() => ({}))
 	const data = await metaapi.trade(accountId, body)
