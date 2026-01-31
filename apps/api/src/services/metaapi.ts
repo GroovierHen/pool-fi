@@ -44,40 +44,40 @@ export async function getAccountInformation(
 	opts?: { refreshTerminalState?: boolean }
 ): Promise<MetatraderAccountInformation> {
 	const client = getClient()
-	const raw = await client.get<unknown>(paths.accountInformation(accountId), {
+	const raw = await client.get(paths.accountInformation(accountId), {
 		refreshTerminalState: opts?.refreshTerminalState,
 	})
 	return parseMetaApiResponse(raw, metatraderAccountInformationSchema, invalidResponse)
 }
 
 export async function getServerTime(accountId: string): Promise<ServerTime> {
-	const raw = await getClient().get<unknown>(paths.serverTime(accountId))
+	const raw = await getClient().get(paths.serverTime(accountId))
 	return parseMetaApiResponse(raw, serverTimeSchema, invalidResponse)
 }
 
 export async function getPositions(accountId: string): Promise<MetatraderPosition[]> {
-	const raw = await getClient().get<unknown>(paths.positions(accountId))
+	const raw = await getClient().get(paths.positions(accountId))
 	return parseMetaApiResponse(raw, metatraderPositionSchema.array(), invalidResponse)
 }
 
 export async function getPosition(accountId: string, positionId: string): Promise<MetatraderPosition> {
-	const raw = await getClient().get<unknown>(paths.positionById(accountId, positionId))
+	const raw = await getClient().get(paths.positionById(accountId, positionId))
 	return parseMetaApiResponse(raw, metatraderPositionSchema, invalidResponse)
 }
 
 export async function getOrders(accountId: string): Promise<MetatraderOrder[]> {
-	const raw = await getClient().get<unknown>(paths.orders(accountId))
+	const raw = await getClient().get(paths.orders(accountId))
 	return parseMetaApiResponse(raw, metatraderOrderSchema.array(), invalidResponse)
 }
 
 export async function getOrder(accountId: string, orderId: string): Promise<MetatraderOrder> {
-	const raw = await getClient().get<unknown>(paths.orderById(accountId, orderId))
+	const raw = await getClient().get(paths.orderById(accountId, orderId))
 	return parseMetaApiResponse(raw, metatraderOrderSchema, invalidResponse)
 }
 
 // Trading
 export async function calculateMargin(accountId: string, order: unknown): Promise<Margin> {
-	const raw = await getClient().post<unknown>(paths.calculateMargin(accountId), order)
+	const raw = await getClient().post(paths.calculateMargin(accountId), order)
 	return parseMetaApiResponse(raw, marginSchema, invalidResponse)
 }
 

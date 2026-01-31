@@ -17,6 +17,8 @@ function toHttpError(res: Response, body: unknown): never {
 	const message = isMetaApiError(body) ? body.message : res.statusText || 'MetaAPI request failed'
 	const code = isMetaApiError(body) ? body.code : undefined
 
+	console.log('statusCode', statusCode)
+
 	if (statusCode === 401) throw status.unauthorized(message, code)
 	if (statusCode === 403) throw status.forbidden(message, code)
 	if (statusCode === 404) throw status.notFound(message, code)

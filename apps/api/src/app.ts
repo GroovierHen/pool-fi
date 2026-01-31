@@ -6,7 +6,7 @@ import { pinoLogger } from 'hono-pino'
 import { createOpenApiDocument } from 'hono-zod-openapi'
 import { z } from 'zod'
 import { logger } from './config/logger.js'
-import { errorHandler } from './middleware/error-handler.js'
+import { handleError } from './middleware/error-handler.js'
 import { openApi } from './middleware/openapi.js'
 import { routes } from './routes/index.js'
 import type { AppEnv } from './types/env.js'
@@ -26,8 +26,8 @@ app.use(
 		pino: logger,
 	})
 )
-app.use('*', errorHandler)
 app.use('*', cors())
+app.onError(handleError)
 
 app.get(
 	'/',
