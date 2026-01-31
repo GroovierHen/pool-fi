@@ -4,7 +4,7 @@
  */
 
 import { status } from '../../errors/index.js'
-import type { MetaApiError } from '../../types/metaapi.js'
+import type { MetaApiError } from './schemas.js'
 
 const AUTH_HEADER = 'auth-token'
 

@@ -27,3 +27,10 @@ alwaysApply: false
 - Requests/responses use **application/json**.
 - Standard error schema: `#/definitions/Error`; typical statuses 401, 403, 404, 500.
 - Path parameters: `accountId`, `positionId`, `orderId`, `symbol`, `timeframe`, `ticket`, `startTime`, `endTime` as in the spec. For bodies (e.g. margin calculation, trade), use the refs in `docs/metaapi.json` (e.g. `MarginOrder`, `Trade`).
+
+## Response validation (Zod)
+
+- **Verify every MetaAPI response** with Zod before using it. Define schemas that match the response shapes in `docs/metaapi.json` (e.g. account-information, positions, orders, server-time, margin, trade result, error).
+- Prefer **one schema per endpoint response** (or per shared definition). Use `z.infer<typeof Schema>` for TypeScript types so the spec remains the single source of truth.
+- Use **`.safeParse(response)`** when calling the MetaAPI client so invalid or changed API responses are caught and can be logged or mapped to a 502/503. Use **`.parse(response)`** only when a throw is acceptable (e.g. internal helpers after a prior safeParse).
+- Keep schemas in a dedicated module (e.g. `lib/metaapi/schemas.ts` or `types/metaapi.schemas.ts`) and have the MetaAPI client or service layer run validation before returning; do not return raw `unknown` or unvalidated JSON to callers.
