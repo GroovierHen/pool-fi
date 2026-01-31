@@ -1,5 +1,5 @@
 import pino from 'pino'
-import { config } from './index.js'
+import { config } from './env.js'
 
 /**
  * Single root logger for the API. Use this for process-level logs (e.g. startup).

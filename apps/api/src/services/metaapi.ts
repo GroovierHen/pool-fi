@@ -4,22 +4,22 @@
  * Validates all responses with Zod before returning.
  */
 
-import { config } from '../config/index.js'
+import { config } from '../config/env.js'
 import { status } from '../errors/index.js'
 import { createMetaApiClient } from '../lib/metaapi/client.js'
 import * as paths from '../lib/metaapi/paths.js'
 import {
+	type Margin,
+	type MetatraderAccountInformation,
+	type MetatraderOrder,
+	type MetatraderPosition,
 	marginSchema,
 	metatraderAccountInformationSchema,
 	metatraderOrderSchema,
 	metatraderPositionSchema,
 	parseMetaApiResponse,
-	serverTimeSchema,
-	type Margin,
-	type MetatraderAccountInformation,
-	type MetatraderOrder,
-	type MetatraderPosition,
 	type ServerTime,
+	serverTimeSchema,
 } from '../lib/metaapi/schemas.js'
 
 const invalidResponse = (message: string): never => {
