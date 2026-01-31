@@ -24,6 +24,11 @@
 			"trailingCommas": "es5"
 		}
 	},
+	"json": {
+		"assist": {
+			"enabled": false
+		}
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {

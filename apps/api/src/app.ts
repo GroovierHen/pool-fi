@@ -52,3 +52,4 @@ createOpenApiDocument(app, {
 app.get('/scalar', Scalar({ pageTitle: 'Pool API Reference', url: '/doc' }))
 
 export { app }
+export type AppType = typeof app
