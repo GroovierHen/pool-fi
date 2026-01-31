@@ -45,7 +45,7 @@ export function historyOrdersByPosition(accountId: string, positionId: string): 
 }
 
 export function historyOrdersByTime(accountId: string, startTime: string, endTime: string): string {
-	return `${ACCOUNTS}/${accountId}/history-orders/time/${startTime}/${endTime}`;
+	return `${ACCOUNTS}/${accountId}/history-orders/time/${encodeURIComponent(startTime)}/${encodeURIComponent(endTime)}`;
 }
 
 export function historyDealsByTicket(accountId: string, ticket: string): string {
@@ -57,7 +57,7 @@ export function historyDealsByPosition(accountId: string, positionId: string): s
 }
 
 export function historyDealsByTime(accountId: string, startTime: string, endTime: string): string {
-	return `${ACCOUNTS}/${accountId}/history-deals/time/${startTime}/${endTime}`;
+	return `${ACCOUNTS}/${accountId}/history-deals/time/${encodeURIComponent(startTime)}/${encodeURIComponent(endTime)}`;
 }
 
 export function symbols(accountId: string): string {
@@ -90,4 +90,24 @@ export function waitSynchronized(accountId: string): string {
 
 export function credits(accountId: string): string {
 	return `${ACCOUNTS}/${accountId}/credits`;
+}
+
+export function symbolUnsubscribe(accountId: string, symbol: string): string {
+	return `${ACCOUNTS}/${accountId}/symbols/${encodeURIComponent(symbol)}/unsubscribe`;
+}
+
+export function hashingIgnoredFieldLists(): string {
+	return '/hashing-ignored-field-lists';
+}
+
+export function admTasks(): string {
+	return '/adm/tasks';
+}
+
+export function uatDataSets(): string {
+	return '/uat/data-sets';
+}
+
+export function uatDataSetsApply(id: string): string {
+	return `/uat/data-sets/${encodeURIComponent(id)}/apply`;
 }
