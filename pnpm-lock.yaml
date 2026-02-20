@@ -22,13 +22,13 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^1.19.9
-        version: 1.19.9(hono@4.11.7)
+        version: 1.19.9(hono@4.11.10)
       '@hono/zod-validator':
         specifier: ^0.7.6
-        version: 0.7.6(hono@4.11.7)(zod@4.3.6)
+        version: 0.7.6(hono@4.11.10)(zod@4.3.6)
       '@scalar/hono-api-reference':
         specifier: ^0.9.37
-        version: 0.9.37(hono@4.11.7)
+        version: 0.9.37(hono@4.11.10)
       '@t3-oss/env-core':
         specifier: ^0.13.10
         version: 0.13.10(typescript@5.9.3)(zod@4.3.6)
@@ -36,14 +36,14 @@ importers:
         specifier: ^16.0.3
         version: 16.0.3
       hono:
-        specifier: ^4.11.7
-        version: 4.11.7
+        specifier: ^4.11.10
+        version: 4.11.10
       hono-pino:
         specifier: ^0.10.3
-        version: 0.10.3(hono@4.11.7)(pino@10.3.0)
+        version: 0.10.3(hono@4.11.10)(pino@10.3.0)
       hono-zod-openapi:
         specifier: ^1.0.2
-        version: 1.0.2(hono@4.11.7)(zod@4.3.6)
+        version: 1.0.2(hono@4.11.10)(zod@4.3.6)
       pino:
         specifier: ^10.3.0
         version: 10.3.0
@@ -2157,8 +2157,8 @@ packages:
       hono: ^4.8.0
       zod: ^4.0.0
 
-  hono@4.11.7:
-    resolution: {integrity: sha512-l7qMiNee7t82bH3SeyUCt9UF15EVmaBvsppY2zQtrbIhl/yzBTny+YUxsVjSjQ6gaqaeVtZmGocom8TzBlA4Yw==}
+  hono@4.11.10:
+    resolution: {integrity: sha512-kyWP5PAiMooEvGrA9jcD3IXF7ATu8+o7B3KCbPXid5se52NPqnOpM/r9qeW2heMnOekF4kqR1fXJqCYeCLKrZg==}
     engines: {node: '>=16.9.0'}
 
   idb@5.0.8:
@@ -3514,13 +3514,13 @@ snapshots:
 
   '@floating-ui/utils@0.2.10': {}
 
-  '@hono/node-server@1.19.9(hono@4.11.7)':
+  '@hono/node-server@1.19.9(hono@4.11.10)':
     dependencies:
-      hono: 4.11.7
+      hono: 4.11.10
 
-  '@hono/zod-validator@0.7.6(hono@4.11.7)(zod@4.3.6)':
+  '@hono/zod-validator@0.7.6(hono@4.11.10)(zod@4.3.6)':
     dependencies:
-      hono: 4.11.7
+      hono: 4.11.10
       zod: 4.3.6
 
   '@humanfs/core@0.19.1': {}
@@ -4086,10 +4086,10 @@ snapshots:
 
   '@scalar/helpers@0.2.9': {}
 
-  '@scalar/hono-api-reference@0.9.37(hono@4.11.7)':
+  '@scalar/hono-api-reference@0.9.37(hono@4.11.10)':
     dependencies:
       '@scalar/core': 0.3.34
-      hono: 4.11.7
+      hono: 4.11.10
 
   '@scalar/types@0.5.10':
     dependencies:
@@ -5195,20 +5195,20 @@ snapshots:
       minimalistic-assert: 1.0.1
       minimalistic-crypto-utils: 1.0.1
 
-  hono-pino@0.10.3(hono@4.11.7)(pino@10.3.0):
+  hono-pino@0.10.3(hono@4.11.10)(pino@10.3.0):
     dependencies:
       defu: 6.1.4
-      hono: 4.11.7
+      hono: 4.11.10
       pino: 10.3.0
 
-  hono-zod-openapi@1.0.2(hono@4.11.7)(zod@4.3.6):
+  hono-zod-openapi@1.0.2(hono@4.11.10)(zod@4.3.6):
     dependencies:
-      '@hono/zod-validator': 0.7.6(hono@4.11.7)(zod@4.3.6)
-      hono: 4.11.7
+      '@hono/zod-validator': 0.7.6(hono@4.11.10)(zod@4.3.6)
+      hono: 4.11.10
       zod: 4.3.6
       zod-openapi: 5.4.6(zod@4.3.6)
 
-  hono@4.11.7: {}
+  hono@4.11.10: {}
 
   idb@5.0.8: {}
 
